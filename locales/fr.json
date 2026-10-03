@@ -1,0 +1,47 @@
+{
+  "name": "Traitement Excel & tableaux (Table Analysis)",
+  "description": "Fournit le filtrage multicritère, la gestion des colonnes, le nettoyage et la manipulation de documents",
+  "group": "Analyse de tableaux",
+  "actions": {
+    "FilterDataTable": {
+      "display_name": "Filtrer le tableau de données",
+      "description": "Filtre les lignes du tableau selon une ou plusieurs conditions"
+    },
+    "ManageColumns": {
+      "display_name": "Gérer les colonnes",
+      "description": "Renommer, supprimer ou réorganiser les colonnes du tableau"
+    },
+    "CleanData": {
+      "display_name": "Nettoyage des données",
+      "description": "Supprime les lignes vides, déduplique et remplit les valeurs manquantes"
+    },
+    "LoadDocument": {
+      "display_name": "Charger le document",
+      "description": "Lit des fichiers Excel ou CSV et les charge dans un tableau"
+    },
+    "SaveDocument": {
+      "display_name": "Enregistrer le document",
+      "description": "Enregistre ou exporte le tableau vers un fichier Excel ou CSV"
+    },
+    "RowsCount": {
+      "display_name": "Obtenir le nombre de lignes",
+      "description": "Compte et renvoie le nombre total de lignes"
+    },
+    "IterRow": {
+      "display_name": "Itérer sur les lignes de données",
+      "description": "Parcourt les lignes une par une pour un traitement par lots"
+    },
+    "DataFrameQuery": {
+      "display_name": "Requête par expression (DataFrame)",
+      "description": "Interroge les données avec une syntaxe d'expression concise"
+    },
+    "IndexLoc": {
+      "display_name": "Localisation par index (iloc)",
+      "description": "Localise des cellules ou sous-tableaux par indices numériques"
+    },
+    "NameLoc": {
+      "display_name": "Localisation par nom de colonne (loc)",
+      "description": "Accède aux cellules ou les modifie selon le nom d'en-tête de colonne"
+    }
+  }
+}

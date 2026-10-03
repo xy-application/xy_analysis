@@ -1,0 +1,411 @@
+{
+  "plugin_id": "xy_analysis",
+  "name": "Excel 与表格快速处理 (Table Analysis)",
+  "version": "0.51.0",
+  "group": "Analysis",
+  "group_icon": "📊",
+  "description": "提供海量 Excel、CSV 表格数据的快速读取、多条件筛选、数据清洗去重与报表导出功能",
+  "actions": [
+    {
+      "tag": "FilterDataTable",
+      "display_name": "筛选数据表 (FilterDataTable)",
+      "icon": "🔍",
+      "description": "按照一个或多个条件筛选表格数据，支持等于、包含或数值大小比较",
+      "keywords": [
+        "analysis",
+        "filter",
+        "table",
+        "筛选",
+        "过滤",
+        "数据表"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame"
+        },
+        {
+          "name": "mode",
+          "display_name": "筛选模式 (Mode)",
+          "intrinsic_type": "String",
+          "presets": [
+            "keep",
+            "remove"
+          ]
+        },
+        {
+          "name": "relation",
+          "display_name": "条件组合 (Relation)",
+          "intrinsic_type": "String",
+          "presets": [
+            "and",
+            "or"
+          ]
+        },
+        {
+          "name": "rules",
+          "display_name": "规则集 (Rules)",
+          "intrinsic_type": "String"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String"
+        }
+      ],
+      "output_type": "dataframe"
+    },
+    {
+      "tag": "ManageColumns",
+      "display_name": "列管理 (ManageColumns)",
+      "icon": "📑",
+      "description": "快速对表格的列进行重命名、删除不需要的列或调整列的显示顺序",
+      "keywords": [
+        "analysis",
+        "columns",
+        "rename",
+        "drop",
+        "select",
+        "列管理",
+        "重命名"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame"
+        },
+        {
+          "name": "rename_map",
+          "display_name": "列重命名映射 (JSON)",
+          "intrinsic_type": "String"
+        },
+        {
+          "name": "drop_columns",
+          "display_name": "删除列列表 (JSON)",
+          "intrinsic_type": "String"
+        },
+        {
+          "name": "select_columns",
+          "display_name": "保留列列表 (JSON)",
+          "intrinsic_type": "String"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String"
+        }
+      ],
+      "output_type": "dataframe"
+    },
+    {
+      "tag": "CleanData",
+      "display_name": "数据清洗 (CleanData)",
+      "icon": "🧹",
+      "description": "清理表格中的脏数据，支持按关键列去重以及清除文字两端的空格",
+      "keywords": [
+        "analysis",
+        "clean",
+        "dedup",
+        "trim",
+        "去重",
+        "清洗"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame"
+        },
+        {
+          "name": "drop_duplicates",
+          "display_name": "去除重复行",
+          "intrinsic_type": "Boolean",
+          "presets": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "subset_keys",
+          "display_name": "判重指定列 (JSON)",
+          "intrinsic_type": "String"
+        },
+        {
+          "name": "trim_strings",
+          "display_name": "修剪文本前后空格",
+          "intrinsic_type": "Boolean",
+          "presets": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String"
+        }
+      ],
+      "output_type": "dataframe"
+    },
+    {
+      "tag": "LoadDocument",
+      "display_name": "加载文档 (LoadDocument)",
+      "icon": "📂",
+      "description": "快速读取打开 CSV、TSV、Parquet 或 JSON 表格文件",
+      "keywords": [
+        "analysis",
+        "load",
+        "read",
+        "csv",
+        "excel",
+        "parquet",
+        "加载文档"
+      ],
+      "fields": [
+        {
+          "name": "file",
+          "display_name": "文件路径 (File Path)",
+          "intrinsic_type": "FilePicker"
+        },
+        {
+          "name": "has_header",
+          "display_name": "首行为表头",
+          "intrinsic_type": "Boolean",
+          "presets": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "separator",
+          "display_name": "分隔符",
+          "intrinsic_type": "String",
+          "presets": [
+            ",",
+            "\\t",
+            ";",
+            "|"
+          ]
+        },
+        {
+          "name": "encoding",
+          "display_name": "字符编码",
+          "intrinsic_type": "String",
+          "presets": [
+            "utf-8",
+            "gbk"
+          ]
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String"
+        }
+      ],
+      "output_type": "dataframe"
+    },
+    {
+      "tag": "SaveDocument",
+      "display_name": "保存文档 (SaveDocument)",
+      "icon": "💾",
+      "description": "将处理好的表格数据快速导出保存为 CSV、Parquet 或 JSON 文件",
+      "keywords": [
+        "analysis",
+        "save",
+        "write",
+        "export",
+        "csv",
+        "parquet",
+        "保存文档"
+      ],
+      "fields": [
+        {
+          "name": "doc",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame"
+        },
+        {
+          "name": "folder",
+          "display_name": "保存目录 (Folder)",
+          "intrinsic_type": "FilePicker"
+        },
+        {
+          "name": "filename",
+          "display_name": "文件名 (Filename)",
+          "intrinsic_type": "String"
+        },
+        {
+          "name": "extension",
+          "display_name": "文件格式 (Format)",
+          "intrinsic_type": "String",
+          "presets": [
+            "csv",
+            "json",
+            "parquet"
+          ]
+        }
+      ],
+      "output_type": "string"
+    },
+    {
+      "tag": "RowsCount",
+      "display_name": "获取行数 (RowsCount)",
+      "icon": "🔢",
+      "description": "获取当前表格中共有多少行数据",
+      "keywords": [
+        "analysis",
+        "count",
+        "rows",
+        "len",
+        "行数",
+        "统计"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String"
+        }
+      ],
+      "output_type": "number"
+    },
+    {
+      "tag": "IterRow",
+      "display_name": "遍历数据行 (IterRow)",
+      "icon": "🔁",
+      "description": "逐行循环读取表格中的每一条记录，配合循环操作处理每行数据",
+      "keywords": [
+        "analysis",
+        "iterate",
+        "loop",
+        "for",
+        "遍历",
+        "迭代"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "迭代变量名",
+          "intrinsic_type": "String"
+        }
+      ],
+      "output_type": "void"
+    },
+    {
+      "tag": "DataFrameQuery",
+      "display_name": "表达式查询 (DataFrameQuery)",
+      "icon": "📊",
+      "description": "输入简单条件快速查询和检索表格中的目标数据",
+      "keywords": [
+        "analysis",
+        "query",
+        "sql",
+        "expr",
+        "表达式",
+        "查询"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame"
+        },
+        {
+          "name": "expr",
+          "display_name": "查询表达式 (Expression)",
+          "intrinsic_type": "String"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String"
+        }
+      ],
+      "output_type": "dataframe"
+    },
+    {
+      "tag": "IndexLoc",
+      "display_name": "坐标切片定位 (IndexLoc)",
+      "icon": "📍",
+      "description": "根据行号和列号快速获取或截取表格中的特定单元格或区域",
+      "keywords": [
+        "analysis",
+        "iloc",
+        "index",
+        "slice",
+        "索引定位"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame"
+        },
+        {
+          "name": "row",
+          "display_name": "行索引 (Row Index)",
+          "intrinsic_type": "Number",
+          "presets": [
+            "0"
+          ]
+        },
+        {
+          "name": "column",
+          "display_name": "列索引 (Column Index)",
+          "intrinsic_type": "Number",
+          "presets": [
+            "0"
+          ]
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String"
+        }
+      ],
+      "output_type": "dataframe"
+    },
+    {
+      "tag": "NameLoc",
+      "display_name": "列名定位 (NameLoc)",
+      "icon": "🏷️",
+      "description": "根据列名快速获取表格中某一列或几列的数据",
+      "keywords": [
+        "analysis",
+        "loc",
+        "column",
+        "列名定位"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame"
+        },
+        {
+          "name": "column_name",
+          "display_name": "列名 (Column Name)",
+          "intrinsic_type": "String"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String"
+        }
+      ],
+      "output_type": "dataframe"
+    }
+  ]
+}

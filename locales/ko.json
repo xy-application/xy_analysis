@@ -1,0 +1,47 @@
+{
+  "name": "Excel 및 표 고속 처리 (Table Analysis)",
+  "description": "다중 조건 데이터 필터링, 열 관리, 데이터 정제, 문서 읽기/쓰기 및 슬라이싱 기능을 제공합니다",
+  "group": "테이블 분석",
+  "actions": {
+    "FilterDataTable": {
+      "display_name": "데이터 테이블 필터링",
+      "description": "일치, 포함, 대소 비교 등 하나 이상의 조건으로 테이블 데이터를 필터링합니다"
+    },
+    "ManageColumns": {
+      "display_name": "열(Column) 관리",
+      "description": "테이블 열의 이름 변경, 불필요한 열 삭제 및 열 순서 조정을 수행합니다"
+    },
+    "CleanData": {
+      "display_name": "데이터 정제",
+      "description": "빈 행 제거, 중복 데이터 제거, 공백 제거 또는 결측치 채우기를 수행합니다"
+    },
+    "LoadDocument": {
+      "display_name": "문서 불러오기",
+      "description": "Excel(.xlsx/.xls) 또는 CSV 파일을 읽어 메모리 데이터 테이블로 로드합니다"
+    },
+    "SaveDocument": {
+      "display_name": "문서 저장",
+      "description": "메모리의 데이터 테이블을 Excel 또는 CSV 파일로 저장합니다"
+    },
+    "RowsCount": {
+      "display_name": "행 개수 가져오기",
+      "description": "현재 데이터 테이블의 유효한 총 행 개수를 반환합니다"
+    },
+    "IterRow": {
+      "display_name": "데이터 행 반복 순회",
+      "description": "테이블의 각 행을 순회하며 일괄 자동화 작업을 처리합니다"
+    },
+    "DataFrameQuery": {
+      "display_name": "수식 쿼리 (DataFrame)",
+      "description": "SQL 또는 Python과 유사한 조건식으로 테이블 데이터를 신속하게 쿼리합니다"
+    },
+    "IndexLoc": {
+      "display_name": "인덱스 슬라이싱 위치 지정 (iloc)",
+      "description": "행/열 인덱스 번호를 기반으로 셀을 지정하거나 서브 테이블을 추출합니다"
+    },
+    "NameLoc": {
+      "display_name": "열 이름 위치 지정 (loc)",
+      "description": "열 이름을 기준으로 지정된 열의 셀 데이터를 조회하거나 수정합니다"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Excel & Table Fast Processing (Table Analysis)",
+  "description": "Provides multi-condition data filtering, column management, data cleaning, and spreadsheet document manipulation",
+  "group": "Table Analysis",
+  "actions": {
+    "FilterDataTable": {
+      "display_name": "Filter Data Table",
+      "description": "Filter table rows by single or multiple conditions such as equals, contains, or numeric comparisons"
+    },
+    "ManageColumns": {
+      "display_name": "Manage Columns",
+      "description": "Rename, delete, reorder, or add columns in tabular data structures"
+    },
+    "CleanData": {
+      "display_name": "Clean Data",
+      "description": "Clean blank rows, duplicate entries, trim whitespace, or fill missing values in tabular data"
+    },
+    "LoadDocument": {
+      "display_name": "Load Document / Table",
+      "description": "Load Excel (.xlsx/.xls) or CSV files into memory as a data table"
+    },
+    "SaveDocument": {
+      "display_name": "Save Document / Table",
+      "description": "Save or export in-memory data table to Excel (.xlsx) or CSV file"
+    },
+    "RowsCount": {
+      "display_name": "Get Row Count",
+      "description": "Count and return the total number of rows in the data table"
+    },
+    "IterRow": {
+      "display_name": "Iterate Table Rows",
+      "description": "Iterate through table rows one by one for automated batch processing"
+    },
+    "DataFrameQuery": {
+      "display_name": "Expression Query (DataFrame)",
+      "description": "Query tabular data using expressive SQL/Python-like syntax expressions"
+    },
+    "IndexLoc": {
+      "display_name": "Index Coordinate Slicing (iloc)",
+      "description": "Locate cells or slice sub-tables by numeric row and column indices (0-indexed)"
+    },
+    "NameLoc": {
+      "display_name": "Column Name Location (loc)",
+      "description": "Access or modify cell values by column header label"
+    }
+  }
+}

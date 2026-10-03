@@ -1,0 +1,47 @@
+{
+  "name": "Excel 与表格快速处理 (Table Analysis)",
+  "description": "提供表格数据多条件筛选、列管理、数据清洗、文档读写与数据切片定位等高性能表格处理能力",
+  "group": "表格分析",
+  "actions": {
+    "FilterDataTable": {
+      "display_name": "筛选数据表 (FilterDataTable)",
+      "description": "按照一个或多个条件筛选表格数据，支持等于、包含或数值大小比较"
+    },
+    "ManageColumns": {
+      "display_name": "列管理 (ManageColumns)",
+      "description": "快速对表格的列进行重命名、删除不需要的列或调整列的显示顺序"
+    },
+    "CleanData": {
+      "display_name": "数据清洗 (CleanData)",
+      "description": "自动清理表格中的空白行、重复数据、去除前后空格或填充缺失值"
+    },
+    "LoadDocument": {
+      "display_name": "加载文档 (LoadDocument)",
+      "description": "读取 Excel (.xlsx/.xls) 或 CSV 文件内容并加载到内存数据表中"
+    },
+    "SaveDocument": {
+      "display_name": "保存文档 (SaveDocument)",
+      "description": "将内存中的数据表保存或导出为 Excel (.xlsx) 或 CSV 文件"
+    },
+    "RowsCount": {
+      "display_name": "获取行数 (RowsCount)",
+      "description": "统计并返回当前数据表中的有效总行数"
+    },
+    "IterRow": {
+      "display_name": "遍历数据行 (IterRow)",
+      "description": "逐行循环读取表格中的每一项数据，常用于自动化批量处理"
+    },
+    "DataFrameQuery": {
+      "display_name": "表达式查询 (DataFrameQuery)",
+      "description": "使用类似 SQL 或 Python 的条件表达式快速检索表格数据"
+    },
+    "IndexLoc": {
+      "display_name": "坐标切片定位 (IndexLoc)",
+      "description": "基于行号与列号索引 (0, 1, 2...) 定位单元格或切片提取子表格"
+    },
+    "NameLoc": {
+      "display_name": "列名定位 (NameLoc)",
+      "description": "根据表头列名称读取或修改指定列的单元格数据"
+    }
+  }
+}

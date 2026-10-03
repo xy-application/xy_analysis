@@ -1,0 +1,47 @@
+{
+  "name": "Excel＆データ表高速処理 (Table Analysis)",
+  "description": "複数条件によるデータ抽出、列管理、データクレンジング、表ファイルの読込・保存機能を提供します",
+  "group": "データ・表分析",
+  "actions": {
+    "FilterDataTable": {
+      "display_name": "データテーブルのフィルタリング",
+      "description": "等値、包含、数値比較などの条件に基づいてテーブル行を抽出します"
+    },
+    "ManageColumns": {
+      "display_name": "カラム管理・編集",
+      "description": "テーブルの列名変更、不要な列の削除、並び順の変更を行います"
+    },
+    "CleanData": {
+      "display_name": "データクレンジング",
+      "description": "空行の削除、重複データの排除、前後の空白トリム、欠損値の補完を行います"
+    },
+    "LoadDocument": {
+      "display_name": "ドキュメント・表の読み込み",
+      "description": "ExcelファイルやCSVファイルを読み込み、メモリ上のデータテーブルに展開します"
+    },
+    "SaveDocument": {
+      "display_name": "ドキュメント・表の保存",
+      "description": "メモリ上のデータテーブルをExcelやCSVファイルとして保存・出力します"
+    },
+    "RowsCount": {
+      "display_name": "行数取得",
+      "description": "現在のデータテーブルに含まれる有効な総行数を取得します"
+    },
+    "IterRow": {
+      "display_name": "データ行のループ処理",
+      "description": "データテーブルの各行を順番にループ処理し、一括自動化を実行します"
+    },
+    "DataFrameQuery": {
+      "display_name": "式によるクエリ (DataFrame)",
+      "description": "SQLやPython風の柔軟なクエリ式を用いて高速にデータを検索します"
+    },
+    "IndexLoc": {
+      "display_name": "インデックス座標スライス定位",
+      "description": "行番号と列番号（0から開始）を指定してセルの取得や部分テーブルの切り出しを行います"
+    },
+    "NameLoc": {
+      "display_name": "列名指定定位 (loc)",
+      "description": "列ヘッダーの名前を指定して対象セルの値を取得または更新します"
+    }
+  }
+}

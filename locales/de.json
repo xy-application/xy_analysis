@@ -1,0 +1,47 @@
+{
+  "name": "Excel- & Tabellenverarbeitung (Table Analysis)",
+  "description": "Bietet Multi-Kriterien-Filterung, Spaltenverwaltung, Datenbereinigung und Tabellendokumentenverwaltung",
+  "group": "Tabellenanalyse",
+  "actions": {
+    "FilterDataTable": {
+      "display_name": "Datentabelle filtern",
+      "description": "Filtert Tabellenzeilen nach ein oder mehreren Bedingungen wie Gleichheit oder Bereich"
+    },
+    "ManageColumns": {
+      "display_name": "Spalten verwalten",
+      "description": "Spalten in Datentabellen umbenennen, löschen oder neu anordnen"
+    },
+    "CleanData": {
+      "display_name": "Datenbereinigung",
+      "description": "Bereinigt Leerzeilen, Duplikate und füllt fehlende Werte auf"
+    },
+    "LoadDocument": {
+      "display_name": "Dokument laden",
+      "description": "Lädt Excel- oder CSV-Dateien in eine speicherinterne Datentabelle"
+    },
+    "SaveDocument": {
+      "display_name": "Dokument speichern",
+      "description": "Speichert die speicherinterne Datentabelle als Excel- oder CSV-Datei ab"
+    },
+    "RowsCount": {
+      "display_name": "Zeilenanzahl abrufen",
+      "description": "Ermittelt die Gesamtzahl der Zeilen in der aktuellen Tabelle"
+    },
+    "IterRow": {
+      "display_name": "Tabellenzeilen durchlaufen",
+      "description": "Durchläuft die Zeilen der Tabelle nacheinander für Batch-Verarbeitungen"
+    },
+    "DataFrameQuery": {
+      "display_name": "Ausdrucksabfrage (DataFrame)",
+      "description": "Fragt Tabellendaten mit SQL- oder Python-ähnlichen Ausdrücken ab"
+    },
+    "IndexLoc": {
+      "display_name": "Indexkoordinaten-Slicing (iloc)",
+      "description": "Lokalisiert Zellen oder Teilbereiche über numerische Zeilen- und Spaltenindizes"
+    },
+    "NameLoc": {
+      "display_name": "Spaltennamen-Lokalisierung (loc)",
+      "description": "Greift über Spaltenüberschriften auf Zellwerte zu oder ändert sie"
+    }
+  }
+}
