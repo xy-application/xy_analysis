@@ -1,11 +1,11 @@
 {
   "name": "Excel＆データ表高速処理 (Table Analysis)",
-  "description": "複数条件によるデータ抽出、列管理、データクレンジング、表ファイルの読込・保存機能を提供します",
+  "description": "複数条件・式によるデータ抽出、列管理、VLOOKUP結合、グループ集計、一括データクレンジング、表ファイルの読込・保存機能を提供します",
   "group": "データ・表分析",
   "actions": {
     "FilterDataTable": {
       "display_name": "データテーブルのフィルタリング",
-      "description": "等値、包含、数値比較などの条件に基づいてテーブル行を抽出します"
+      "description": "ルールセットやクエリ式に基づいてテーブル行を抽出します"
     },
     "ManageColumns": {
       "display_name": "カラム管理・編集",
@@ -13,15 +13,35 @@
     },
     "CleanData": {
       "display_name": "データクレンジング",
-      "description": "空行の削除、重複データの排除、前後の空白トリム、欠損値の補完を行います"
+      "description": "重複データの排除、前後の空白トリム、Null欠損値の補完を一括で行います"
     },
     "LoadDocument": {
       "display_name": "ドキュメント・表の読み込み",
-      "description": "ExcelファイルやCSVファイルを読み込み、メモリ上のデータテーブルに展開します"
+      "description": "ExcelファイルやCSVファイルを読み込み、シート選択やストリーミング遅延評価に対応します"
     },
     "SaveDocument": {
       "display_name": "ドキュメント・表の保存",
       "description": "メモリ上のデータテーブルをExcelやCSVファイルとして保存・出力します"
+    },
+    "SortDataTable": {
+      "display_name": "データテーブルのソート",
+      "description": "指定した列の昇順または降順でデータテーブルを並び替えます"
+    },
+    "GroupByAgg": {
+      "display_name": "グループ化集計",
+      "description": "指定列でグループ化し、合計、平均、件数、最大・最小値を算出します"
+    },
+    "JoinTables": {
+      "display_name": "複数テーブル結合 (VLOOKUP)",
+      "description": "共通のキー列に基づいて2つのデータテーブルを結合します"
+    },
+    "ComputeColumn": {
+      "display_name": "派生計算列の追加",
+      "description": "既存列に対する四則演算（加減乗除）公式に基づいて計算列を追加します"
+    },
+    "LocateData": {
+      "display_name": "データ位置指定定位",
+      "description": "行列インデックス番号または列ヘッダー名でセルの取得や切り出しを行います"
     },
     "RowsCount": {
       "display_name": "行数取得",
@@ -30,18 +50,6 @@
     "IterRow": {
       "display_name": "データ行のループ処理",
       "description": "データテーブルの各行を順番にループ処理し、一括自動化を実行します"
-    },
-    "DataFrameQuery": {
-      "display_name": "式によるクエリ (DataFrame)",
-      "description": "SQLやPython風の柔軟なクエリ式を用いて高速にデータを検索します"
-    },
-    "IndexLoc": {
-      "display_name": "インデックス座標スライス定位",
-      "description": "行番号と列番号（0から開始）を指定してセルの取得や部分テーブルの切り出しを行います"
-    },
-    "NameLoc": {
-      "display_name": "列名指定定位 (loc)",
-      "description": "列ヘッダーの名前を指定して対象セルの値を取得または更新します"
     }
   }
 }

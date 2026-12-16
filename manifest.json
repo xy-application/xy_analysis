@@ -1,34 +1,57 @@
 {
   "plugin_id": "xy_analysis",
   "name": "Excel 与表格快速处理 (Table Analysis)",
-  "version": "0.51.0",
+  "version": "0.56.0",
   "group": "Analysis",
   "group_icon": "📊",
-  "description": "提供海量 Excel、CSV 表格数据的快速读取、多条件筛选、数据清洗去重与报表导出功能",
+  "description": "提供海量 Excel、CSV 表格数据的快速读取、多条件与表达式筛选、多表关联、分类汇总与报表导出功能",
   "actions": [
     {
       "tag": "FilterDataTable",
       "display_name": "筛选数据表 (FilterDataTable)",
       "icon": "🔍",
-      "description": "按照一个或多个条件筛选表格数据，支持等于、包含或数值大小比较",
+      "description": "按照一个或多个条件或条件表达式筛选表格数据，支持保留或剔除匹配行",
       "keywords": [
         "analysis",
         "filter",
         "table",
+        "query",
+        "expr",
         "筛选",
         "过滤",
-        "数据表"
+        "数据表",
+        "数据筛选",
+        "过滤行",
+        "多条件筛选",
+        "FilterDataTable",
+        "filter_data"
       ],
       "fields": [
         {
           "name": "source",
           "display_name": "数据源 (Source)",
-          "intrinsic_type": "DataFrame"
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "数据源与方式"
+        },
+        {
+          "name": "filter_type",
+          "display_name": "筛选方式 (Filter Type)",
+          "intrinsic_type": "Enum",
+          "enum_type": "DataFilterType",
+          "required": true,
+          "group": "数据源与方式",
+          "presets": [
+            "rules",
+            "expr"
+          ]
         },
         {
           "name": "mode",
           "display_name": "筛选模式 (Mode)",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "DataFilterMode",
+          "group": "筛选条件",
           "presets": [
             "keep",
             "remove"
@@ -37,7 +60,9 @@
         {
           "name": "relation",
           "display_name": "条件组合 (Relation)",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "DataFilterRelation",
+          "group": "筛选条件",
           "presets": [
             "and",
             "or"
@@ -46,15 +71,43 @@
         {
           "name": "rules",
           "display_name": "规则集 (Rules)",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "筛选规则",
+          "visible_if": {
+            "field": "filter_type",
+            "one_of": [
+              "rules"
+            ]
+          }
+        },
+        {
+          "name": "expr",
+          "display_name": "查询表达式 (Expression)",
+          "intrinsic_type": "String",
+          "group": "筛选规则",
+          "visible_if": {
+            "field": "filter_type",
+            "one_of": [
+              "expr"
+            ]
+          }
         },
         {
           "name": "output_alias",
           "display_name": "输出变量名",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "输出变量"
         }
       ],
-      "output_type": "dataframe"
+      "output_type": "dataframe",
+      "aliases": [
+        "数据筛选",
+        "數據篩選",
+        "Filter Data Table",
+        "Filter DataFrame",
+        "データフィルタ",
+        "데이터 필터링"
+      ]
     },
     {
       "tag": "ManageColumns",
@@ -68,60 +121,89 @@
         "drop",
         "select",
         "列管理",
-        "重命名"
+        "重命名",
+        "重命名列",
+        "剔除列",
+        "ManageColumns",
+        "rename_column",
+        "select_column"
       ],
       "fields": [
         {
           "name": "source",
           "display_name": "数据源 (Source)",
-          "intrinsic_type": "DataFrame"
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "数据源"
         },
         {
           "name": "rename_map",
           "display_name": "列重命名映射 (JSON)",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "列管理"
         },
         {
           "name": "drop_columns",
           "display_name": "删除列列表 (JSON)",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "列管理"
         },
         {
           "name": "select_columns",
           "display_name": "保留列列表 (JSON)",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "列管理"
         },
         {
           "name": "output_alias",
           "display_name": "输出变量名",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "输出变量"
         }
       ],
-      "output_type": "dataframe"
+      "output_type": "dataframe",
+      "aliases": [
+        "列管理与重命名",
+        "列管理與重命名",
+        "Manage Columns",
+        "Rename / Select Columns",
+        "列管理・名前変更",
+        "열 관리 및 이름 변경"
+      ]
     },
     {
       "tag": "CleanData",
       "display_name": "数据清洗 (CleanData)",
       "icon": "🧹",
-      "description": "清理表格中的脏数据，支持按关键列去重以及清除文字两端的空格",
+      "description": "一站式清理表格中的脏数据，支持按关键列去重、清除文字两端的空格及 Null 缺失值填补",
       "keywords": [
         "analysis",
         "clean",
         "dedup",
         "trim",
+        "fillna",
         "去重",
-        "清洗"
+        "清洗",
+        "填补",
+        "数据清洗",
+        "填补空值",
+        "修剪空格",
+        "CleanData",
+        "data_cleansing"
       ],
       "fields": [
         {
           "name": "source",
           "display_name": "数据源 (Source)",
-          "intrinsic_type": "DataFrame"
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "数据源"
         },
         {
           "name": "drop_duplicates",
           "display_name": "去除重复行",
           "intrinsic_type": "Boolean",
+          "group": "去重与修剪",
           "presets": [
             "true",
             "false"
@@ -130,30 +212,80 @@
         {
           "name": "subset_keys",
           "display_name": "判重指定列 (JSON)",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "去重与修剪"
         },
         {
           "name": "trim_strings",
           "display_name": "修剪文本前后空格",
           "intrinsic_type": "Boolean",
+          "group": "去重与修剪",
           "presets": [
             "true",
             "false"
           ]
         },
         {
+          "name": "fill_null",
+          "display_name": "填补 Null 缺失值",
+          "intrinsic_type": "Boolean",
+          "group": "缺失值填补",
+          "presets": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "fill_strategy",
+          "display_name": "填充策略 (Strategy)",
+          "intrinsic_type": "Enum",
+          "enum_type": "DataFillStrategy",
+          "group": "缺失值填补",
+          "visible_if": {
+            "field": "fill_null",
+            "one_of": [
+              "true"
+            ]
+          },
+          "presets": [
+            "constant",
+            "mean"
+          ]
+        },
+        {
+          "name": "fill_value",
+          "display_name": "常数填充值 (Fill Value)",
+          "intrinsic_type": "String",
+          "group": "缺失值填补",
+          "visible_if": {
+            "field": "fill_null",
+            "one_of": [
+              "true"
+            ]
+          }
+        },
+        {
           "name": "output_alias",
           "display_name": "输出变量名",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "输出变量"
         }
       ],
-      "output_type": "dataframe"
+      "output_type": "dataframe",
+      "aliases": [
+        "数据清洗",
+        "數據清洗",
+        "Clean Data",
+        "DataFrame Cleansing",
+        "データクレンジング",
+        "데이터 정제"
+      ]
     },
     {
       "tag": "LoadDocument",
       "display_name": "加载文档 (LoadDocument)",
       "icon": "📂",
-      "description": "快速读取打开 CSV、TSV、Parquet 或 JSON 表格文件",
+      "description": "快速读取打开 CSV、TSV、Parquet、JSON 或 Excel (.xlsx/.xls) 表格文件",
       "keywords": [
         "analysis",
         "load",
@@ -161,18 +293,27 @@
         "csv",
         "excel",
         "parquet",
-        "加载文档"
+        "加载文档",
+        "读取文档",
+        "读取Excel",
+        "读取CSV",
+        "LoadDocument",
+        "read_file",
+        "load_table"
       ],
       "fields": [
         {
           "name": "file",
           "display_name": "文件路径 (File Path)",
-          "intrinsic_type": "FilePicker"
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "文档路径"
         },
         {
           "name": "has_header",
           "display_name": "首行为表头",
           "intrinsic_type": "Boolean",
+          "group": "解析格式",
           "presets": [
             "true",
             "false"
@@ -182,6 +323,7 @@
           "name": "separator",
           "display_name": "分隔符",
           "intrinsic_type": "String",
+          "group": "解析格式",
           "presets": [
             ",",
             "\\t",
@@ -192,62 +334,486 @@
         {
           "name": "encoding",
           "display_name": "字符编码",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "TextEncoding",
+          "group": "解析格式",
           "presets": [
             "utf-8",
             "gbk"
           ]
         },
         {
+          "name": "sheet_name",
+          "display_name": "Excel 工作表 (Sheet Name)",
+          "intrinsic_type": "String",
+          "group": "Excel 选项"
+        },
+        {
+          "name": "lazy_mode",
+          "display_name": "超大文件流式延迟加载 (Lazy Engine)",
+          "intrinsic_type": "Boolean",
+          "group": "高级加载引擎",
+          "is_advanced": true,
+          "presets": [
+            "false",
+            "true"
+          ]
+        },
+        {
           "name": "output_alias",
           "display_name": "输出变量名",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "输出变量"
         }
       ],
-      "output_type": "dataframe"
+      "output_type": "dataframe",
+      "aliases": [
+        "读取数据文档",
+        "讀取數據文檔",
+        "Load Document",
+        "Read Table File",
+        "ドキュメント読み込み",
+        "데이터 문서 읽기"
+      ]
     },
     {
       "tag": "SaveDocument",
       "display_name": "保存文档 (SaveDocument)",
       "icon": "💾",
-      "description": "将处理好的表格数据快速导出保存为 CSV、Parquet 或 JSON 文件",
+      "description": "将处理好的表格数据快速导出保存为 CSV、Excel (.xlsx)、Parquet 或 JSON 文件",
       "keywords": [
         "analysis",
         "save",
         "write",
         "export",
         "csv",
+        "excel",
         "parquet",
-        "保存文档"
+        "保存文档",
+        "导出Excel",
+        "导出CSV",
+        "SaveDocument",
+        "export_table",
+        "write_file"
       ],
       "fields": [
         {
           "name": "doc",
           "display_name": "数据源 (Source)",
-          "intrinsic_type": "DataFrame"
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "保存目标"
         },
         {
           "name": "folder",
           "display_name": "保存目录 (Folder)",
-          "intrinsic_type": "FilePicker"
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "保存目标"
         },
         {
           "name": "filename",
           "display_name": "文件名 (Filename)",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "保存目标"
         },
         {
           "name": "extension",
           "display_name": "文件格式 (Format)",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "ExportFileFormat",
+          "group": "保存目标",
           "presets": [
             "csv",
+            "xlsx",
             "json",
             "parquet"
           ]
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "保存数据文档",
+        "保存數據文檔",
+        "Save Document",
+        "Export Table File",
+        "ドキュメント保存",
+        "데이터 문서 저장"
+      ]
+    },
+    {
+      "tag": "SortDataTable",
+      "display_name": "数据表排序 (SortDataTable)",
+      "icon": "🔀",
+      "description": "对表格中的数据按指定列进行升序或降序多条件排序",
+      "keywords": [
+        "analysis",
+        "sort",
+        "order",
+        "table",
+        "排序",
+        "数据表",
+        "数据排序",
+        "表格排序",
+        "SortDataTable",
+        "sort_data",
+        "order_by"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "数据源"
+        },
+        {
+          "name": "by_column",
+          "display_name": "排序列名 (Column Name)",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "排序规则"
+        },
+        {
+          "name": "descending",
+          "display_name": "是否降序",
+          "intrinsic_type": "Boolean",
+          "group": "排序规则",
+          "presets": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出变量"
+        }
+      ],
+      "output_type": "dataframe",
+      "aliases": [
+        "数据排序",
+        "數據排序",
+        "Sort Data Table",
+        "Sort DataFrame",
+        "数据ソート",
+        "데이터 정렬"
+      ]
+    },
+    {
+      "tag": "GroupByAgg",
+      "display_name": "分组聚合 (GroupByAgg)",
+      "icon": "📊",
+      "description": "按指定分组列分类汇总数据，计算求和、平均值、计数或最大最小值",
+      "keywords": [
+        "analysis",
+        "groupby",
+        "aggregate",
+        "sum",
+        "mean",
+        "count",
+        "分组",
+        "聚合",
+        "分组聚合",
+        "数据透视",
+        "GroupBy"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "数据源"
+        },
+        {
+          "name": "group_by_columns",
+          "display_name": "分组列名 (Group By Columns)",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "分组与聚合"
+        },
+        {
+          "name": "agg_column",
+          "display_name": "目标聚合列 (Agg Column)",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "分组与聚合"
+        },
+        {
+          "name": "agg_function",
+          "display_name": "聚合函数 (Agg Function)",
+          "intrinsic_type": "Enum",
+          "enum_type": "DataAggFunction",
+          "required": true,
+          "group": "分组与聚合",
+          "presets": [
+            "sum",
+            "mean",
+            "count",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出变量"
+        }
+      ],
+      "output_type": "dataframe",
+      "aliases": [
+        "分组聚合",
+        "分組聚合",
+        "Group By & Aggregate",
+        "Data Pivot Aggregation",
+        "グループ集計",
+        "그룹화 집계"
+      ]
+    },
+    {
+      "tag": "JoinTables",
+      "display_name": "多表关联 (JoinTables)",
+      "icon": "🔗",
+      "description": "类似 Excel VLOOKUP 或 SQL Join，基于公共关联键合并两张数据表",
+      "keywords": [
+        "analysis",
+        "join",
+        "merge",
+        "vlookup",
+        "table",
+        "关联",
+        "合并",
+        "多表关联",
+        "双表连接",
+        "JoinTables",
+        "table_join",
+        "merge_tables"
+      ],
+      "fields": [
+        {
+          "name": "left_source",
+          "display_name": "主表数据源 (Left Source)",
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "关联主副表"
+        },
+        {
+          "name": "right_source",
+          "display_name": "副表数据源 (Right Source)",
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "关联主副表"
+        },
+        {
+          "name": "on_column",
+          "display_name": "关联列名 (Join Key Column)",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "关联键与方式"
+        },
+        {
+          "name": "join_type",
+          "display_name": "关联方式 (Join Strategy)",
+          "intrinsic_type": "Enum",
+          "enum_type": "DataJoinType",
+          "required": true,
+          "group": "关联键与方式",
+          "presets": [
+            "left",
+            "inner",
+            "outer"
+          ]
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出变量"
+        }
+      ],
+      "output_type": "dataframe",
+      "aliases": [
+        "多表关联",
+        "多表關聯",
+        "Join Tables",
+        "Merge DataFrames",
+        "テーブル結合",
+        "테이블 조인"
+      ]
+    },
+    {
+      "tag": "ComputeColumn",
+      "display_name": "计算衍生列 (ComputeColumn)",
+      "icon": "🧮",
+      "description": "基于现有列做简单公式算术（加、减、乘、除）计算并添加新列",
+      "keywords": [
+        "analysis",
+        "compute",
+        "column",
+        "mutate",
+        "formula",
+        "计算列",
+        "公式",
+        "列运算",
+        "新列",
+        "ComputeColumn",
+        "compute_column"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "数据源"
+        },
+        {
+          "name": "new_column_name",
+          "display_name": "新列名称 (New Column Name)",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "计算公式"
+        },
+        {
+          "name": "left_column",
+          "display_name": "左操作列 (Left Column)",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "计算公式"
+        },
+        {
+          "name": "operator",
+          "display_name": "运算符 (Operator)",
+          "intrinsic_type": "Enum",
+          "enum_type": "CalcOperator",
+          "required": true,
+          "group": "计算公式",
+          "presets": [
+            "*",
+            "+",
+            "-",
+            "/"
+          ]
+        },
+        {
+          "name": "right_column_or_val",
+          "display_name": "右操作列或数值 (Right Column or Value)",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "计算公式"
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出变量"
+        }
+      ],
+      "output_type": "dataframe",
+      "aliases": [
+        "计算列",
+        "計算列",
+        "Compute Column",
+        "Calculated Column",
+        "计算列追加",
+        "계산 열 추가"
+      ]
+    },
+    {
+      "tag": "LocateData",
+      "display_name": "数据定位 (LocateData)",
+      "icon": "📍",
+      "description": "根据行列物理坐标或列名称定位提取单元格、指定列或切片区域",
+      "keywords": [
+        "analysis",
+        "locate",
+        "iloc",
+        "loc",
+        "slice",
+        "定位",
+        "切片",
+        "定位单元格",
+        "读取单元格",
+        "LocateData",
+        "locate_cell",
+        "read_cell"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "数据源 (Source)",
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "数据源"
+        },
+        {
+          "name": "mode",
+          "display_name": "定位模式 (Mode)",
+          "intrinsic_type": "Enum",
+          "enum_type": "DataLocateMode",
+          "required": true,
+          "group": "定位模式",
+          "presets": [
+            "by_index",
+            "by_name"
+          ]
+        },
+        {
+          "name": "row",
+          "display_name": "行索引 (Row Index)",
+          "intrinsic_type": "Integer",
+          "group": "索引参数",
+          "visible_if": {
+            "field": "mode",
+            "one_of": [
+              "by_index"
+            ]
+          }
+        },
+        {
+          "name": "column",
+          "display_name": "列索引 (Column Index)",
+          "intrinsic_type": "Integer",
+          "group": "索引参数",
+          "visible_if": {
+            "field": "mode",
+            "one_of": [
+              "by_index"
+            ]
+          }
+        },
+        {
+          "name": "column_name",
+          "display_name": "列名称 (Column Name)",
+          "intrinsic_type": "String",
+          "group": "索引参数",
+          "visible_if": {
+            "field": "mode",
+            "one_of": [
+              "by_name"
+            ]
+          }
+        },
+        {
+          "name": "output_alias",
+          "display_name": "输出变量名",
+          "intrinsic_type": "String",
+          "group": "输出变量"
+        }
+      ],
+      "output_type": "dataframe",
+      "aliases": [
+        "定位行列单元格",
+        "定位行列單元格",
+        "Locate Cell",
+        "Read Cell Value",
+        "セル位置特定",
+        "셀 위치 검색"
+      ]
     },
     {
       "tag": "RowsCount",
@@ -260,21 +826,37 @@
         "rows",
         "len",
         "行数",
-        "统计"
+        "统计",
+        "数据行数",
+        "统计行数",
+        "RowsCount",
+        "row_count",
+        "height"
       ],
       "fields": [
         {
           "name": "source",
           "display_name": "数据源 (Source)",
-          "intrinsic_type": "DataFrame"
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "数据源"
         },
         {
           "name": "output_alias",
           "display_name": "输出变量名",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "输出变量"
         }
       ],
-      "output_type": "number"
+      "output_type": "number",
+      "aliases": [
+        "数据行数统计",
+        "數據行數統計",
+        "Count Rows",
+        "Get DataFrame Rows",
+        "行数カウント",
+        "행 수 카운트"
+      ]
     },
     {
       "tag": "IterRow",
@@ -287,125 +869,37 @@
         "loop",
         "for",
         "遍历",
-        "迭代"
+        "迭代",
+        "行迭代",
+        "遍历行",
+        "IterRow",
+        "iter_row",
+        "row_iteration"
       ],
       "fields": [
         {
           "name": "source",
           "display_name": "数据源 (Source)",
-          "intrinsic_type": "DataFrame"
+          "intrinsic_type": "DataFrame",
+          "required": true,
+          "group": "数据源"
         },
         {
           "name": "output_alias",
           "display_name": "迭代变量名",
-          "intrinsic_type": "String"
+          "intrinsic_type": "String",
+          "group": "迭代变量"
         }
       ],
-      "output_type": "void"
-    },
-    {
-      "tag": "DataFrameQuery",
-      "display_name": "表达式查询 (DataFrameQuery)",
-      "icon": "📊",
-      "description": "输入简单条件快速查询和检索表格中的目标数据",
-      "keywords": [
-        "analysis",
-        "query",
-        "sql",
-        "expr",
-        "表达式",
-        "查询"
-      ],
-      "fields": [
-        {
-          "name": "source",
-          "display_name": "数据源 (Source)",
-          "intrinsic_type": "DataFrame"
-        },
-        {
-          "name": "expr",
-          "display_name": "查询表达式 (Expression)",
-          "intrinsic_type": "String"
-        },
-        {
-          "name": "output_alias",
-          "display_name": "输出变量名",
-          "intrinsic_type": "String"
-        }
-      ],
-      "output_type": "dataframe"
-    },
-    {
-      "tag": "IndexLoc",
-      "display_name": "坐标切片定位 (IndexLoc)",
-      "icon": "📍",
-      "description": "根据行号和列号快速获取或截取表格中的特定单元格或区域",
-      "keywords": [
-        "analysis",
-        "iloc",
-        "index",
-        "slice",
-        "索引定位"
-      ],
-      "fields": [
-        {
-          "name": "source",
-          "display_name": "数据源 (Source)",
-          "intrinsic_type": "DataFrame"
-        },
-        {
-          "name": "row",
-          "display_name": "行索引 (Row Index)",
-          "intrinsic_type": "Number",
-          "presets": [
-            "0"
-          ]
-        },
-        {
-          "name": "column",
-          "display_name": "列索引 (Column Index)",
-          "intrinsic_type": "Number",
-          "presets": [
-            "0"
-          ]
-        },
-        {
-          "name": "output_alias",
-          "display_name": "输出变量名",
-          "intrinsic_type": "String"
-        }
-      ],
-      "output_type": "dataframe"
-    },
-    {
-      "tag": "NameLoc",
-      "display_name": "列名定位 (NameLoc)",
-      "icon": "🏷️",
-      "description": "根据列名快速获取表格中某一列或几列的数据",
-      "keywords": [
-        "analysis",
-        "loc",
-        "column",
-        "列名定位"
-      ],
-      "fields": [
-        {
-          "name": "source",
-          "display_name": "数据源 (Source)",
-          "intrinsic_type": "DataFrame"
-        },
-        {
-          "name": "column_name",
-          "display_name": "列名 (Column Name)",
-          "intrinsic_type": "String"
-        },
-        {
-          "name": "output_alias",
-          "display_name": "输出变量名",
-          "intrinsic_type": "String"
-        }
-      ],
-      "output_type": "dataframe"
+      "output_type": "void",
+      "aliases": [
+        "行迭代",
+        "行疊代",
+        "Iterate Rows",
+        "Row Loop",
+        "行イテレーション",
+        "행 반복"
+      ]
     }
   ]
 }

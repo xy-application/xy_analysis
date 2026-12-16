@@ -5,15 +5,15 @@
 ## 权限要求
 > 无要求
 
-## 子流程
-> 不支持
-
 ## 运行参数
 
 * `source` (DataFrame)：待清洗的数据表变量引用。
 * `drop_duplicates` (Boolean)：是否开启去重逻辑（`true` 保留首条并去除重复行，`false` 不判重）。
 * `subset_keys` (String)：判重指定关键列列表（JSON 数组格式，如 `["order_no"]`；留空或 `[]` 表示全字段一致才判定重复）。
 * `trim_strings` (Boolean)：是否自动修剪文本列的首尾空白字符（`true` 或 `false`）。
+* `fill_null` (Boolean)：是否填补 Null 缺失值（`true` 或 `false`）。
+* `fill_strategy` (String)：缺失值填充策略（`constant`：常数填充，`mean`：均值填充）。
+* `fill_value` (String)：常数填充值（当 `fill_strategy` 为 `constant` 时使用）。
 * `output_alias` (String)：清洗完成后输出的数据表变量名。
 
 ## 输出

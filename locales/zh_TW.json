@@ -1,11 +1,11 @@
 {
   "name": "Excel 與表格快速處理 (Table Analysis)",
-  "description": "提供表格資料多條件篩選、欄位管理、資料清洗、文件讀寫與資料切片定位等高效能表格處理能力",
+  "description": "提供表格資料多條件與運算式篩選、欄位管理、多表 VLOOKUP 關聯、分類彙總、一站式資料清洗、文件讀寫與切片定位等 11 大精煉表格處理能力",
   "group": "表格分析",
   "actions": {
     "FilterDataTable": {
       "display_name": "篩選資料表 (FilterDataTable)",
-      "description": "按照一個或多個條件篩選表格資料，支援等於、包含或數值大小比較"
+      "description": "按照條件規則集或高級條件運算式篩選表格資料，支援保留或剔除匹配列"
     },
     "ManageColumns": {
       "display_name": "欄位管理 (ManageColumns)",
@@ -13,15 +13,35 @@
     },
     "CleanData": {
       "display_name": "資料清洗 (CleanData)",
-      "description": "自動清理表格中的空白列、重複資料、去除前後空格或填補缺失值"
+      "description": "一站式清理表格中的重複資料、剔除首尾空格及 Null 缺失值填補"
     },
     "LoadDocument": {
       "display_name": "載入文件 (LoadDocument)",
-      "description": "讀取 Excel (.xlsx/.xls) 或 CSV 檔案內容並載入到記憶體資料表中"
+      "description": "讀取 Excel (.xlsx/.xls) 或 CSV 檔案內容並載入到記憶體資料表中，支援 Sheet 選擇與流式延遲載入"
     },
     "SaveDocument": {
       "display_name": "儲存文件 (SaveDocument)",
       "description": "將記憶體中的資料表儲存或匯出為 Excel (.xlsx) 或 CSV 檔案"
+    },
+    "SortDataTable": {
+      "display_name": "資料表排序 (SortDataTable)",
+      "description": "對表格中的資料按指定欄位進行升冪或降冪多條件排序"
+    },
+    "GroupByAgg": {
+      "display_name": "分組聚合 (GroupByAgg)",
+      "description": "按指定分組欄位分類彙總資料，計算求和、平均值、計數或最大最小值"
+    },
+    "JoinTables": {
+      "display_name": "多表關聯 (JoinTables)",
+      "description": "類似 Excel VLOOKUP 或 SQL Join，基於公共關聯鍵合併兩張資料表"
+    },
+    "ComputeColumn": {
+      "display_name": "計算衍生欄位 (ComputeColumn)",
+      "description": "基於現有欄位做簡單公式算術（加、減、乘、除）計算並新增欄位"
+    },
+    "LocateData": {
+      "display_name": "資料定位 (LocateData)",
+      "description": "根據行列物理數字座標或表頭欄位名稱統一定位擷取儲存格、指定欄位或切片區域"
     },
     "RowsCount": {
       "display_name": "取得列數 (RowsCount)",
@@ -30,18 +50,6 @@
     "IterRow": {
       "display_name": "走訪資料列 (IterRow)",
       "description": "逐列循環讀取表格中的每一項資料，常用於自動化批次處理"
-    },
-    "DataFrameQuery": {
-      "display_name": "運算式查詢 (DataFrameQuery)",
-      "description": "使用類似 SQL 或 Python 的條件運算式快速檢索表格資料"
-    },
-    "IndexLoc": {
-      "display_name": "座標切片定位 (IndexLoc)",
-      "description": "基於列號與欄號索引 (0, 1, 2...) 定位儲存格或切片擷取子表格"
-    },
-    "NameLoc": {
-      "display_name": "欄位名稱定位 (NameLoc)",
-      "description": "根據表頭欄位名稱讀取或修改指定欄位的儲存格資料"
     }
   }
 }

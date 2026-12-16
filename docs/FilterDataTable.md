@@ -5,15 +5,14 @@
 ## 权限要求
 > 无要求
 
-## 子流程
-> 不支持
-
 ## 运行参数
 
 * `source` (DataFrame)：待筛选的数据表变量引用。
+* `filter_type` (String)：筛选方式，可选 `rules`（可视化条件规则集）或 `expr`（高级条件表达式串）。
 * `mode` (String)：筛选模式，可选 `keep`（保留满足条件的行）或 `remove`（剔除满足条件的行）。
 * `relation` (String)：条件组合逻辑关系，可选 `and`（满足所有条件）或 `or`（满足任意条件）。
 * `rules` (String)：规则配置集（JSON 数组格式，每条规则包含 `column` 列名、`operator` 操作符与 `value` 比较值）。
+* `expr` (String)：高级查询表达式串（当 `filter_type` 为 `expr` 时使用，如 `age > 18`）。
 * `output_alias` (String)：筛选后输出的数据表变量名。
 
 ### 支持的操作符

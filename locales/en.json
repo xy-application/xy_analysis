@@ -1,27 +1,47 @@
 {
   "name": "Excel & Table Fast Processing (Table Analysis)",
-  "description": "Provides multi-condition data filtering, column management, data cleaning, and spreadsheet document manipulation",
+  "description": "Provides 11 refined core actions for multi-condition filtering, column management, VLOOKUP joins, grouped aggregations, data cleansing, and spreadsheet document manipulation",
   "group": "Table Analysis",
   "actions": {
     "FilterDataTable": {
       "display_name": "Filter Data Table",
-      "description": "Filter table rows by single or multiple conditions such as equals, contains, or numeric comparisons"
+      "description": "Filter table rows using visual rule sets or advanced query expressions"
     },
     "ManageColumns": {
       "display_name": "Manage Columns",
-      "description": "Rename, delete, reorder, or add columns in tabular data structures"
+      "description": "Rename, delete, reorder, or select columns in tabular data structures"
     },
     "CleanData": {
       "display_name": "Clean Data",
-      "description": "Clean blank rows, duplicate entries, trim whitespace, or fill missing values in tabular data"
+      "description": "One-stop data cleansing: deduplicate entries, trim whitespace, and impute missing null values"
     },
     "LoadDocument": {
       "display_name": "Load Document / Table",
-      "description": "Load Excel (.xlsx/.xls) or CSV files into memory as a data table"
+      "description": "Load Excel (.xlsx/.xls) or CSV files into memory as a data table with sheet selection & streaming support"
     },
     "SaveDocument": {
       "display_name": "Save Document / Table",
       "description": "Save or export in-memory data table to Excel (.xlsx) or CSV file"
+    },
+    "SortDataTable": {
+      "display_name": "Sort Data Table",
+      "description": "Sort tabular data in ascending or descending order by one or multiple columns"
+    },
+    "GroupByAgg": {
+      "display_name": "Group By & Aggregate",
+      "description": "Group data by columns and compute aggregate metrics like sum, mean, count, min, or max"
+    },
+    "JoinTables": {
+      "display_name": "Join Tables (VLOOKUP)",
+      "description": "Merge two data tables based on a key column using Left, Inner, or Outer Join strategy"
+    },
+    "ComputeColumn": {
+      "display_name": "Compute Calculated Column",
+      "description": "Add new calculated columns based on arithmetic formulas (+, -, *, /) on existing columns"
+    },
+    "LocateData": {
+      "display_name": "Locate Data (Slicing)",
+      "description": "Locate cells or slice sub-tables by numeric row/column indices or column header names"
     },
     "RowsCount": {
       "display_name": "Get Row Count",
@@ -30,18 +50,6 @@
     "IterRow": {
       "display_name": "Iterate Table Rows",
       "description": "Iterate through table rows one by one for automated batch processing"
-    },
-    "DataFrameQuery": {
-      "display_name": "Expression Query (DataFrame)",
-      "description": "Query tabular data using expressive SQL/Python-like syntax expressions"
-    },
-    "IndexLoc": {
-      "display_name": "Index Coordinate Slicing (iloc)",
-      "description": "Locate cells or slice sub-tables by numeric row and column indices (0-indexed)"
-    },
-    "NameLoc": {
-      "display_name": "Column Name Location (loc)",
-      "description": "Access or modify cell values by column header label"
     }
   }
 }

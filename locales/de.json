@@ -1,11 +1,11 @@
 {
   "name": "Excel- & Tabellenverarbeitung (Table Analysis)",
-  "description": "Bietet Multi-Kriterien-Filterung, Spaltenverwaltung, Datenbereinigung und Tabellendokumentenverwaltung",
+  "description": "Bietet Multi-Kriterien-Filterung, Spaltenverwaltung, VLOOKUP-Zusammenführung, Gruppenaggregationen, Datenbereinigung und Tabellendokumentenverwaltung",
   "group": "Tabellenanalyse",
   "actions": {
     "FilterDataTable": {
       "display_name": "Datentabelle filtern",
-      "description": "Filtert Tabellenzeilen nach ein oder mehreren Bedingungen wie Gleichheit oder Bereich"
+      "description": "Filtert Tabellenzeilen nach ein oder mehreren Bedingungen oder Ausdrücken"
     },
     "ManageColumns": {
       "display_name": "Spalten verwalten",
@@ -13,15 +13,35 @@
     },
     "CleanData": {
       "display_name": "Datenbereinigung",
-      "description": "Bereinigt Leerzeilen, Duplikate und füllt fehlende Werte auf"
+      "description": "Bereinigt Leerzeilen, Duplikate, kürzt Leerzeichen und füllt fehlende Werte auf"
     },
     "LoadDocument": {
       "display_name": "Dokument laden",
-      "description": "Lädt Excel- oder CSV-Dateien in eine speicherinterne Datentabelle"
+      "description": "Lädt Excel- oder CSV-Dateien in eine speicherinterne Datentabelle mit Blatt- und Stream-Unterstützung"
     },
     "SaveDocument": {
       "display_name": "Dokument speichern",
       "description": "Speichert die speicherinterne Datentabelle als Excel- oder CSV-Datei ab"
+    },
+    "SortDataTable": {
+      "display_name": "Datentabelle sortieren",
+      "description": "Sortiert Tabellendaten aufsteigend oder absteigend nach mehreren Spalten"
+    },
+    "GroupByAgg": {
+      "display_name": "Gruppieren und aggregieren",
+      "description": "Gruppiert Daten nach Spalten und berechnet Summe, Mittelwert, Anzahl, Min oder Max"
+    },
+    "JoinTables": {
+      "display_name": "Tabellen zusammenführen (VLOOKUP)",
+      "description": "Führt zwei Tabellen basierend auf einer Schlüsselspalte zusammen"
+    },
+    "ComputeColumn": {
+      "display_name": "Berechnete Spalte hinzufügen",
+      "description": "Fügt neue berechnete Spalten basierend auf arithmetischen Formeln hinzu"
+    },
+    "LocateData": {
+      "display_name": "Daten lokalisieren",
+      "description": "Lokalisiert Zellen oder Teilbereiche über Indizes oder Spaltennamen"
     },
     "RowsCount": {
       "display_name": "Zeilenanzahl abrufen",
@@ -30,18 +50,6 @@
     "IterRow": {
       "display_name": "Tabellenzeilen durchlaufen",
       "description": "Durchläuft die Zeilen der Tabelle nacheinander für Batch-Verarbeitungen"
-    },
-    "DataFrameQuery": {
-      "display_name": "Ausdrucksabfrage (DataFrame)",
-      "description": "Fragt Tabellendaten mit SQL- oder Python-ähnlichen Ausdrücken ab"
-    },
-    "IndexLoc": {
-      "display_name": "Indexkoordinaten-Slicing (iloc)",
-      "description": "Lokalisiert Zellen oder Teilbereiche über numerische Zeilen- und Spaltenindizes"
-    },
-    "NameLoc": {
-      "display_name": "Spaltennamen-Lokalisierung (loc)",
-      "description": "Greift über Spaltenüberschriften auf Zellwerte zu oder ändert sie"
     }
   }
 }
