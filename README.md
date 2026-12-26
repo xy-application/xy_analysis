@@ -1,6 +1,6 @@
 # 📊 Excel 与表格快速处理 (Table Analysis)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.57.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Analysis-indigo.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)
 [![Discord](https://img.shields.io/discord/832082456727257118?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/g5Fh3FtfGx)
