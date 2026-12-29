@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_analysis",
   "name": "Excel 与表格快速处理 (Table Analysis)",
-  "version": "0.57.0",
+  "version": "0.57.1",
   "group": "Analysis",
   "group_icon": "📊",
   "description": "提供海量 Excel、CSV 表格数据的快速读取、多条件与表达式筛选、多表关联、分类汇总与报表导出功能",
